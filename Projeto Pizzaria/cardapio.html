@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossas Pizzas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Faça seu pedido!</h1>
+
+    <form id="pedidoForm">
+        <h2>Sabores</h2>
+        <label><input type="checkbox" name="sabor" value="Musarela"> Mussarela - R$30,00</label><br>
+        <label><input type="checkbox" name="sabor" value="Calabresa"> Calabresa - R$35,00</label><br>
+        <label><input type="checkbox" name="sabor" value="Portuguesa"> Portuguesa - R$40,00</label><br>
+        <label><input type="checkbox" name="sabor" value="Marguerita"> Marguerita - R$45,00</label><br>
+
+        <h2>Borda</h2>
+        <label><input type="radio" name="borda" value="Sem Borda"> Borda Tradicional</label><br>
+        <label><input type="radio" name="borda" value="Borda Catupiry"> Borda com Catupiry - R$5,00</label><br>
+
+        <h2>Bebida</h2>
+        <label><input type="radio" name="bebida" value="Refrigerante"> Refrigerante - R$8,00</label><br>
+        <label><input type="radio" name="bebida" value="Vinho Tinto Seco"> Vinho Tinto Seco - R$80,00</label><br>
+        <label><input type="radio" name="bebida" value="Vinho Suave"> Vinho Suave - R$70,00</label><br>
+
+
+        <button type="submit">Finalizar Pedido</button>
+    </form>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

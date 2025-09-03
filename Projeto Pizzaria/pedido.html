@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Resumo do Pedido</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Resumo do Pedido</h1>
+  <div id="resumo"></div>
+
+  <script>
+    // Pega os parâmetros da URL
+    const params = new URLSearchParams(window.location.search);
+
+    // Como "sabor" pode vir múltiplos valores, usamos getAll
+    const sabores = params.getAll('sabor');
+    const borda = params.get('borda');
+    const bebida = params.get('bebida');
+
+    let total = 0;
+    let html = '<h2>Itens Selecionados:</h2><ul>';
+
+    // Map de preços dos sabores
+    const precosSabores = {
+      Musarela: 30,
+      Calabresa: 35,
+      Portuguesa: 40,
+      Marguerita: 45
+    };
+
+    sabores.forEach(sabor => {
+      let preco = precosSabores[sabor] || 0;
+      total += preco;
+      html += `<li>${sabor} - R$${preco},00</li>`;
+    });
+
+    // Preço da borda
+    let precoBorda = 0;
+    if (borda) {
+      if (borda === 'Borda Catupiry') precoBorda = 5;
+      else precoBorda = 0; // Borda Tradicional ou outro valor
+      total += precoBorda;
+      html += `<li>${borda} - R$${precoBorda},00</li>`;
+    }
+
+    // Preço da bebida
+    let precoBebida = 0;
+    if (bebida) {
+      if (bebida === 'Refrigerante') precoBebida = 8;
+      else if (bebida === 'Vinho Tinto Seco') precoBebida = 80;
+      else if (bebida === 'Vinho Suave') precoBebida = 0; // sem preço definido
+      total += precoBebida;
+      html += `<li>${bebida} - R$${precoBebida},00</li>`;
+    }
+
+    html += `</ul><h2>Total: R$${total},00</h2>`;
+
+    // Exibe o resumo no HTML
+    document.getElementById('resumo').innerHTML = html;
+  </script>
+</body>
+</html>
